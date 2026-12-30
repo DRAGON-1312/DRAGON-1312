@@ -1,0 +1,55 @@
+name: Contribution dragon
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'assets/dragon-head.svg'
+      - '.github/workflows/dragon.yml'
+  schedule:
+    - cron: '17 */12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contribution-dragon
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: node --test scripts/dragon.test.mjs
+      - name: Fetch contributions and render both themes
+        run: node scripts/generate.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Update SVGs on output
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s dist/dragon-dark.svg
+          test -s dist/dragon-light.svg
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git ls-remote --exit-code --heads origin refs/heads/output; then
+            git fetch --depth=1 origin refs/heads/output:refs/remotes/origin/output
+            git switch -c output --track origin/output
+          else
+            [ "$?" -eq 2 ] || exit 1
+            git switch --orphan output
+          fi
+          cp dist/dragon-{dark,light}.svg .
+          git add -- dragon-dark.svg dragon-light.svg
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh contribution dragon'
+            git push origin HEAD:refs/heads/output
+          fi

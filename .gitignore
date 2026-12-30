@@ -1,0 +1,4 @@
+/assets/dragon-reference.*
+/preview/*
+!/preview/index.html
+/dist/
