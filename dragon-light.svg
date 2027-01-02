@@ -348,9 +348,9 @@
 <animate attributeName="opacity" dur="18.92s" begin="-4.734s" repeatCount="indefinite" keyTimes="0;0.954;0.96131;0.972;0.97638;1" values="1;1;1;0;0;1"/>
 <animate attributeName="fill" dur="18.92s" begin="-4.734s" repeatCount="indefinite" keyTimes="0;0.954;0.96131;0.972;0.97638;1" values="#a1def7;#a1def7;#00dfff;#00dfff;#a1def7;#a1def7"/></use></g><g transform="translate(972 198)">
 <animateTransform attributeName="transform" type="translate" dur="18.92s" begin="-4.734s" repeatCount="indefinite" keyTimes="0;0.954;0.96131;0.972;0.97638;1" values="972 198;972 198;972 198;975 163.3;972 198;972 198"/>
-<use xlink:href="#tile" fill="#a1def7">
+<use xlink:href="#tile" fill="#44bdeb">
 <animateTransform attributeName="transform" type="scale" dur="18.92s" begin="-4.734s" repeatCount="indefinite" keyTimes="0;0.954;0.96131;0.972;0.97638;1" values="1;1;1.12;.25;.25;1"/>
 <animate attributeName="opacity" dur="18.92s" begin="-4.734s" repeatCount="indefinite" keyTimes="0;0.954;0.96131;0.972;0.97638;1" values="1;1;1;0;0;1"/>
-<animate attributeName="fill" dur="18.92s" begin="-4.734s" repeatCount="indefinite" keyTimes="0;0.954;0.96131;0.972;0.97638;1" values="#a1def7;#a1def7;#00dfff;#00dfff;#a1def7;#a1def7"/></use></g>
+<animate attributeName="fill" dur="18.92s" begin="-4.734s" repeatCount="indefinite" keyTimes="0;0.954;0.96131;0.972;0.97638;1" values="#44bdeb;#44bdeb;#00dfff;#00dfff;#44bdeb;#44bdeb"/></use></g>
 <use xlink:href="#dragon"/><use xlink:href="#dragon" x="-1008"/><use xlink:href="#dragon" x="1008"/>
 </svg>
